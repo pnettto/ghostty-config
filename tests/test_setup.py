@@ -118,6 +118,10 @@ class DeploymentTests(unittest.TestCase):
         keys = ['super+d', 'super+shift+d'] + [f'super+alt+shift+{d}' for d in ('left', 'right', 'up', 'down')]
         keys += [f'super+shift+{d}' for d in ('left', 'right', 'up', 'down')]
         keys.append("super+alt+shift+n")
+        for idx, final in [(11, 'A'), (12, 'B')]:
+            self.assertIn(fr'set -s user-keys[{idx}] "\e[1;9{final}"', policy.splitlines())
+            raw = f'\x1b[1;9{final}'.encode().hex(' ')
+            self.assertIn(f'bind -n User{idx} send-keys -H {raw}', policy.splitlines())
         self.assertIn("bind -n User10 set-option status", policy.splitlines())
         self.assertIn("bind -n User2 previous-window", policy.splitlines())
         self.assertIn("bind -n User3 next-window", policy.splitlines())
