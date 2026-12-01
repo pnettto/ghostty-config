@@ -135,6 +135,8 @@ This takes effect when the next tmux server starts, in any terminal app. Closing
 the last attached terminal ends the session **and its running programs**. To keep
 it instead, press the tmux prefix (normally Ctrl-b), then `d`. Reconnect with
 `tmux attach`. Once kept, that session stays persistent after you reconnect.
+Extended keys are enabled so apps that request them, such as Pi, can distinguish
+Shift+Enter from Enter without a custom Ghostty binding.
 Mouse support is on by default: drag the border between panes to resize them.
 
 On macOS, new Ghostty terminals start a fresh tmux session automatically. Install
