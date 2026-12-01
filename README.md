@@ -83,6 +83,14 @@ preferences are deployed only on macOS. Compositor support determines whether
 Linux supports global shortcuts, blur, and the quick terminal; Linux deployment
 is unit-tested, not tested on a live Linux desktop.
 
+## Shell keybindings
+
+On macOS, Cmd+Up and Cmd+Down send `ESC [ 1 ; 9 A` and `ESC [ 1 ; 9 B`
+to the shell. The companion `zsh-config` repo binds these sequences to substring
+history search with match highlighting. This repo only configures the terminal's
+key translation; shell widgets and startup files remain owned by `zsh-config`.
+Without a matching shell binding, these shortcuts will not perform history search.
+
 ## Layout
 
 ```text

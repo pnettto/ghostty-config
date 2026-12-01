@@ -3,3 +3,8 @@ window-save-state = always
 
 # Swedish keyboard: preserve Option for @, |, braces, etc.
 macos-option-as-alt = false
+
+# Send Cmd+arrows to the shell for substring history search.
+# zsh-config owns the widgets that interpret these sequences.
+keybind = super+up=text:\x1b[1;9A
+keybind = super+down=text:\x1b[1;9B

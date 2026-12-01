@@ -55,6 +55,21 @@ class DeploymentTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             setup.deploy("unapply", self.config)
 
+    def test_macos_deploys_shell_history_keybindings(self):
+        managed = setup.deploy("apply", self.config, platform="darwin")
+        self.assertIn("config-file = macos.ghostty", (managed / "config.ghostty").read_text())
+        macos = (managed / "macos.ghostty").read_text()
+        self.assertIn(r"keybind = super+up=text:\x1b[1;9A", macos.splitlines())
+        self.assertIn(r"keybind = super+down=text:\x1b[1;9B", macos.splitlines())
+
+    def test_deploys_half_screen_quick_terminal_with_swedish_shortcut(self):
+        managed = setup.deploy("apply", self.config, platform="darwin")
+        common = (managed / "common.ghostty").read_text().splitlines()
+        self.assertIn("keybind = global:super+equal=toggle_quick_terminal", common)
+        self.assertNotIn("keybind = global:super+zero=toggle_quick_terminal", common)
+        self.assertIn("quick-terminal-position = top", common)
+        self.assertIn("quick-terminal-size = 50%", common)
+
     def test_linux_omits_macos_settings(self):
         managed = setup.deploy("apply", self.config, platform="linux")
         self.assertNotIn("macos", (managed / "config.ghostty").read_text())

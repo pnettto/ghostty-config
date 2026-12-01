@@ -9,10 +9,10 @@ background-opacity = 0.9
 background-blur = true
 unfocused-split-opacity = 0.8
 
-# Drop-down terminal.
-keybind = global:super+zero=toggle_quick_terminal
+# Drop-down terminal: Cmd+´ on a Swedish keyboard (physical US equals key).
+keybind = global:super+equal=toggle_quick_terminal
 quick-terminal-position = top
-quick-terminal-size = 45%
+quick-terminal-size = 50%
 quick-terminal-autohide = true
 
 # Reload without punctuation.
