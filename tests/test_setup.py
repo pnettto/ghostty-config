@@ -68,7 +68,7 @@ class DeploymentTests(unittest.TestCase):
         self.assertIn("keybind = global:super+equal=toggle_quick_terminal", common)
         self.assertNotIn("keybind = global:super+zero=toggle_quick_terminal", common)
         self.assertIn("quick-terminal-position = top", common)
-        self.assertIn("quick-terminal-size = 50%", common)
+        self.assertIn("quick-terminal-size = 50%,1200px", common)
 
     def test_unapply_preserves_other_includes(self):
         local_include = b"config-file = ?local.ghostty\n"

@@ -14,7 +14,7 @@ unfocused-split-opacity = 0.8
 # Drop-down terminal: Cmd+´ on a Swedish keyboard (physical US equals key).
 keybind = global:super+equal=toggle_quick_terminal
 quick-terminal-position = top
-quick-terminal-size = 50%
+quick-terminal-size = 50%,1200px
 quick-terminal-autohide = true
 
 # Reload the config with Cmd+Shift+R on macOS.

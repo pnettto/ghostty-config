@@ -96,6 +96,23 @@ preferences are deployed only on macOS. Compositor support determines whether
 Linux supports global shortcuts, blur, and the quick terminal; Linux deployment
 is unit-tested, not tested on a live Linux desktop.
 
+## Drop-down terminal (macOS)
+
+Cmd+´ opens the quick terminal from the top, horizontally centered. On
+[Ghostty 1.2 or newer](https://ghostty.org/docs/install/release-notes/1-2-0),
+`50%,1200px` requests half the screen height and a 1200px starting width;
+it is not a hard limit on manual resizing.
+
+If it still opens full-width or off-center, run `./setup.sh apply` **on the
+Mac**, then fully quit and reopen Ghostty rather than just reloading the config.
+Check what the app is loading with `ghostty +show-config | grep '^quick-terminal-'`.
+If the position and size are correct there but the old frame persists, macOS
+may be [restoring the previous geometry](https://github.com/ghostty-org/ghostty/discussions/8419).
+After saving your work, temporarily set `window-save-state = never` in
+`config/macos.ghostty`, apply, and quit and reopen Ghostty. This also disables
+restoration of ordinary windows; revert to `always` and apply again once the
+quick terminal opens at the intended size.
+
 ## Shell keybindings
 
 On macOS, Cmd+Up and Cmd+Down send `ESC [ 1 ; 9 A` and `ESC [ 1 ; 9 B`
