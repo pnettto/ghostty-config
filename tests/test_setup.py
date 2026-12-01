@@ -2,6 +2,7 @@ import importlib.util
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location("setup", Path(__file__).parents[1] / "setup.py")
 setup = importlib.util.module_from_spec(spec)
@@ -36,6 +37,45 @@ class DeploymentTests(unittest.TestCase):
                 self.assertFalse(managed.exists())
                 self.assertEqual(other.read_text(), "untouched")
 
+    def test_tmux_roundtrip(self):
+        tmux = self.config.parent / "tmux config"
+        original = b"# local\r\nset -g mouse on"
+        tmux.write_bytes(original)
+        for _ in range(2):
+            managed = setup.deploy("apply", self.config, tmux_config=tmux)
+            policy = managed / "session-policy.conf"
+            self.assertEqual(policy.read_bytes(), (setup.ROOT / "tmux/session-policy.conf").read_bytes())
+            self.assertEqual(tmux.read_bytes(), f"source-file '{policy}'\n".encode() + original)
+        for _ in range(2):
+            setup.deploy("unapply", self.config, tmux_config=tmux)
+            self.assertEqual(tmux.read_bytes(), original)
+            self.assertFalse(policy.exists())
+
+    def test_invalid_tmux_path_refused_before_apply(self):
+        link = self.config.parent / '.tmux.conf'
+        link.symlink_to(self.config)
+        for path in [link, self.config, self.config.parent / 'repo-managed/tmux.conf']:
+            with self.assertRaises(ValueError):
+                setup.deploy('apply', self.config, tmux_config=path)
+            self.assertFalse(self.config.exists())
+
+    def test_library_never_selected_or_written(self):
+        home = self.config.parent
+        library = home / 'Library'
+        old = library / 'Application Support/com.mitchellh.ghostty/config'
+        old.parent.mkdir(parents=True)
+        old.write_text('leave alone')
+        alias = home / 'alias'
+        alias.symlink_to(old.parent, target_is_directory=True)
+        with patch.object(Path, 'home', return_value=home), patch.dict(setup.os.environ, XDG_CONFIG_HOME=''):
+            self.assertEqual(setup.default_config(), home / '.config/ghostty/config.ghostty')
+            for action in ('apply', 'unapply'):
+                for ghost, tmux in [(old, None), (alias / 'config', None), (self.config, old)]:
+                    with self.assertRaisesRegex(ValueError, 'Library'):
+                        setup.deploy(action, ghost, tmux_config=tmux)
+        self.assertEqual(old.read_text(), 'leave alone')
+        self.assertFalse(self.config.exists())
+
     def test_missing_config(self):
         setup.deploy("unapply", self.config)
         self.assertFalse(self.config.exists())
@@ -61,6 +101,32 @@ class DeploymentTests(unittest.TestCase):
         macos = (managed / "macos.ghostty").read_text()
         self.assertIn(r"keybind = super+up=text:\x1b[1;9A", macos.splitlines())
         self.assertIn(r"keybind = super+down=text:\x1b[1;9B", macos.splitlines())
+
+    def test_macos_tmux_startup_and_shortcuts(self):
+        import shlex
+        import subprocess
+        managed = setup.deploy('apply', self.config, platform='darwin',
+                               tmux_config=self.config.parent / '.tmux.conf')
+        lines = (managed / 'macos.ghostty').read_text().splitlines()
+        command, = [line.removeprefix('command = ') for line in lines if line.startswith('command = ')]
+        stub = self.config.parent / 'tmux'
+        stub.write_text('#!/bin/sh\nprintf "%s" "$1"')
+        stub.chmod(0o755)
+        result = subprocess.check_output(shlex.split(command), env={'PATH': str(stub.parent)})
+        self.assertEqual(result, b'new-session')
+        policy = (managed / 'session-policy.conf').read_text()
+        keys = ['super+d', 'super+shift+d'] + [f'super+alt+shift+{d}' for d in ('left', 'right', 'up', 'down')]
+        keys += [f'super+shift+{d}' for d in ('left', 'right', 'up', 'down')]
+        keys.append("super+alt+shift+n")
+        self.assertIn("bind -n User10 set-option status", policy.splitlines())
+        self.assertIn("bind -n User2 previous-window", policy.splitlines())
+        self.assertIn("bind -n User3 next-window", policy.splitlines())
+        for i, direction in enumerate("LRUD", 6):
+            self.assertIn(f"bind -n User{i} select-pane -{direction}", policy.splitlines())
+        for i, key in enumerate(keys):
+            self.assertIn(fr'keybind = {key}=text:\x1b[{9000+i}~', lines)
+            self.assertIn(fr'set -s user-keys[{i}] "\e[{9000+i}~"', policy)
+            self.assertIn(f'bind -n User{i} ', policy)
 
     def test_deploys_half_screen_quick_terminal_with_swedish_shortcut(self):
         managed = setup.deploy("apply", self.config, platform="darwin")

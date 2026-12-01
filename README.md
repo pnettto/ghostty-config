@@ -1,6 +1,6 @@
 # Ghostty config
 
-One-way, copy-based deployment of my Ghostty preferences and ten Hawk themes.
+One-way, copy-based deployment of my Ghostty preferences, ten Hawk themes, and tmux session policy.
 No symlinks, background sync, deployment history, backups, or runtime state in
 this repository. Requires Git and Python 3; no Python packages to install.
 
@@ -78,10 +78,11 @@ This tool does not rewrite them or implement automatic local overrides.
 
 ## Paths and platforms
 
-The script discovers `config` or `config.ghostty` in:
-
-- macOS: `~/Library/Application Support/com.mitchellh.ghostty/` and the XDG location.
-- Linux: `$XDG_CONFIG_HOME/ghostty/` (default `~/.config/ghostty/`).
+On macOS and Linux, the script discovers `config` or `config.ghostty` only in
+`$XDG_CONFIG_HOME/ghostty/` (default `~/.config/ghostty/`). Apply and unapply
+refuse destinations under `~/Library`, including paths reached through symlinks.
+An older Ghostty config in `~/Library` is not migrated or removed and may still
+affect the settings Ghostty loads.
 
 If multiple configs exist, it stops rather than guessing. Specify the actual
 entry-point file in that case, using the same option for both commands:
@@ -121,6 +122,28 @@ history search with match highlighting. This repo only configures the terminal's
 key translation; shell widgets and startup files remain owned by `zsh-config`.
 Without a matching shell binding, these shortcuts will not perform history search.
 
+## tmux session behavior
+
+`./setup.sh apply` copies `tmux/session-policy.conf` into `repo-managed/` and
+prepends one `source-file` line to your tmux config. Later local settings can
+override the policy. `unapply` removes the line and the deployed copy, preserving
+other settings (a newly created config is left empty). Both commands detect
+`~/.tmux.conf` or an existing XDG tmux config; use `--tmux-config PATH` on both
+commands for a custom path or if more than one exists.
+
+This takes effect when the next tmux server starts, in any terminal app. Closing
+the last attached terminal ends the session **and its running programs**. To keep
+it instead, press the tmux prefix (normally Ctrl-b), then `d`. Reconnect with
+`tmux attach`. Once kept, that session stays persistent after you reconnect.
+On macOS, new Ghostty terminals start a fresh tmux session automatically. Install
+tmux separately; if missing, Ghostty opens your login shell instead. Cmd+D and
+Cmd+Shift+D split right and down inside tmux. Cmd+Option+Shift+Left/Right switches to
+the previous/next tmux window (tab). Cmd+Shift+Arrow focuses a pane in any
+direction. Cmd+Option+Shift+Up/Down swaps panes vertically. Cmd+Option+Shift+N shows or hides
+the status bar for the current tmux session. Existing tabs are not converted.
+If tmux was already running before apply, reload its config in that server
+(e.g. `tmux source-file ~/.tmux.conf`) before using the shortcuts.
+
 ## What `apply` installs
 
 ```text
@@ -128,6 +151,7 @@ Without a matching shell binding, these shortcuts will not perform history searc
 ├── config or config.ghostty       Your existing file, with one optional include
 └── repo-managed/
     ├── config.ghostty             Generated entry point; selects the theme
+    ├── session-policy.conf        Sourced by the tmux config
     ├── common.ghostty             Shared settings, copied from the repo
     ├── macos.ghostty              Copied only on macOS
     └── themes/                    Copies of the Hawk themes
