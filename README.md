@@ -143,7 +143,8 @@ On macOS, new Ghostty terminals start a fresh tmux session automatically. Instal
 tmux separately; if missing, Ghostty opens your login shell instead. Cmd+D and
 Cmd+Shift+D split right and down inside tmux. Cmd+Option+Shift+Left/Right switches to
 the previous/next tmux window (tab). Cmd+Shift+Arrow focuses a pane in any
-direction. Cmd+Option+Shift+Up/Down swaps panes vertically. The status bar is hidden by default.
+direction. Cmd+Option+Arrow swaps the active pane with its neighbor in that
+direction; at the edge it does nothing. Cmd+Option+Shift+Up/Down still swaps panes vertically. The status bar is hidden by default.
 Cmd+Option+Shift+N toggles it for the current tmux session. Existing tabs are not converted.
 If tmux was already running before apply, reload its config in that server
 (e.g. `tmux source-file ~/.tmux.conf`) before using the shortcuts.

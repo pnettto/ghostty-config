@@ -130,6 +130,12 @@ class DeploymentTests(unittest.TestCase):
         self.assertIn("bind -n User3 next-window", policy.splitlines())
         for i, direction in enumerate("LRUD", 6):
             self.assertIn(f"bind -n User{i} select-pane -{direction}", policy.splitlines())
+        for i, direction, edge in [(13, 'left', 'left'), (14, 'right', 'right'),
+                                   (4, 'up', 'top'), (5, 'down', 'bottom')]:
+            self.assertIn(fr'keybind = super+alt+{direction}=text:\x1b[{9000+i}~', lines)
+            self.assertIn(fr'set -s user-keys[{i}] "\e[{9000+i}~"', policy.splitlines())
+            self.assertIn(f"bind -n User{i} if-shell -F '#{{!=:#{{pane_at_{edge}}},1}}' "
+                          f"'swap-pane -d -t \"{{{direction}-of}}\"'", policy.splitlines())
         for i, key in enumerate(keys):
             self.assertIn(fr'keybind = {key}=text:\x1b[{9000+i}~', lines)
             self.assertIn(fr'set -s user-keys[{i}] "\e[{9000+i}~"', policy)
