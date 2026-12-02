@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="1048" viewBox="0 0 880 1048"><title>Five lo-fi tmux concepts</title><rect width="100%" height="100%" fill="#20232a"/>
+<text x="24" y="38" fill="#faf5eb" font-size="26" font-family="monospace">tmux / five quiet workspaces</text>
+<text x="24" y="66" fill="#c5c6c8" font-size="16" font-family="monospace">Same layout in each. The shell on the left has focus.</text>
+<text x="24" y="110" fill="#f6f1e7" font-size="19" font-family="monospace">01  Graphite  /  Cool gray / sky blue</text>
+<rect x="24" y="124" width="832" height="136" fill="#161a20"/>
+<rect x="498" y="124" width="3" height="109" fill="#94c8ed"/>
+<rect x="501" y="178" width="355" height="2" fill="#6e7985"/>
+<text x="40" y="156" fill="#d6dbe2" font-size="16" font-family="monospace">~/studio</text>
+<text x="40" y="186" fill="#94c8ed" font-size="20" font-family="monospace">❯</text>
+<rect x="66" y="172" width="9" height="18" fill="#94c8ed"/>
+<text x="516" y="156" fill="#d6dbe2" font-size="16" font-family="monospace">notes.md</text>
+<text x="516" y="212" fill="#d6dbe2" font-size="16" font-family="monospace">tests   12 passed</text>
+<rect x="24" y="233" width="832" height="27" fill="#28313b"/>
+<rect x="24" y="233" width="79" height="27" fill="#94c8ed"/>
+<text x="35" y="252" fill="#161a20" font-size="16" font-family="monospace">studio</text>
+<text x="117" y="252" fill="#d6dbe2" font-size="16" font-family="monospace">1:work*   2:logs</text>
+<text x="786" y="252" fill="#d6dbe2" font-size="16" font-family="monospace">14:32</text>
+<text x="24" y="300" fill="#f6f1e7" font-size="19" font-family="monospace">02  Matcha  /  Forest / pale sage</text>
+<rect x="24" y="314" width="832" height="136" fill="#17201c"/>
+<rect x="498" y="314" width="3" height="109" fill="#afd49b"/>
+<rect x="501" y="368" width="355" height="2" fill="#748376"/>
+<text x="40" y="346" fill="#dde6d8" font-size="16" font-family="monospace">~/studio</text>
+<text x="40" y="376" fill="#afd49b" font-size="20" font-family="monospace">❯</text>
+<rect x="66" y="362" width="9" height="18" fill="#afd49b"/>
+<text x="516" y="346" fill="#dde6d8" font-size="16" font-family="monospace">notes.md</text>
+<text x="516" y="402" fill="#dde6d8" font-size="16" font-family="monospace">tests   12 passed</text>
+<rect x="24" y="423" width="832" height="27" fill="#2d3b30"/>
+<rect x="24" y="423" width="79" height="27" fill="#afd49b"/>
+<text x="35" y="442" fill="#17201c" font-size="16" font-family="monospace">studio</text>
+<text x="117" y="442" fill="#dde6d8" font-size="16" font-family="monospace">1:work*   2:logs</text>
+<text x="786" y="442" fill="#dde6d8" font-size="16" font-family="monospace">14:32</text>
+<text x="24" y="490" fill="#f6f1e7" font-size="19" font-family="monospace">03  Ember  /  Espresso / amber</text>
+<rect x="24" y="504" width="832" height="136" fill="#231c1a"/>
+<rect x="498" y="504" width="3" height="109" fill="#efb477"/>
+<rect x="501" y="558" width="355" height="2" fill="#92796a"/>
+<text x="40" y="536" fill="#efdfcb" font-size="16" font-family="monospace">~/studio</text>
+<text x="40" y="566" fill="#efb477" font-size="20" font-family="monospace">❯</text>
+<rect x="66" y="552" width="9" height="18" fill="#efb477"/>
+<text x="516" y="536" fill="#efdfcb" font-size="16" font-family="monospace">notes.md</text>
+<text x="516" y="592" fill="#efdfcb" font-size="16" font-family="monospace">tests   12 passed</text>
+<rect x="24" y="613" width="832" height="27" fill="#392c26"/>
+<rect x="24" y="613" width="79" height="27" fill="#efb477"/>
+<text x="35" y="632" fill="#231c1a" font-size="16" font-family="monospace">studio</text>
+<text x="117" y="632" fill="#efdfcb" font-size="16" font-family="monospace">1:work*   2:logs</text>
+<text x="786" y="632" fill="#efdfcb" font-size="16" font-family="monospace">14:32</text>
+<text x="24" y="680" fill="#f6f1e7" font-size="19" font-family="monospace">04  After Hours  /  Midnight / lilac</text>
+<rect x="24" y="694" width="832" height="136" fill="#1d1b29"/>
+<rect x="498" y="694" width="3" height="109" fill="#c4a8eb"/>
+<rect x="501" y="748" width="355" height="2" fill="#817991"/>
+<text x="40" y="726" fill="#e1dbea" font-size="16" font-family="monospace">~/studio</text>
+<text x="40" y="756" fill="#c4a8eb" font-size="20" font-family="monospace">❯</text>
+<rect x="66" y="742" width="9" height="18" fill="#c4a8eb"/>
+<text x="516" y="726" fill="#e1dbea" font-size="16" font-family="monospace">notes.md</text>
+<text x="516" y="782" fill="#e1dbea" font-size="16" font-family="monospace">tests   12 passed</text>
+<rect x="24" y="803" width="832" height="27" fill="#322d41"/>
+<rect x="24" y="803" width="79" height="27" fill="#c4a8eb"/>
+<text x="35" y="822" fill="#1d1b29" font-size="16" font-family="monospace">studio</text>
+<text x="117" y="822" fill="#e1dbea" font-size="16" font-family="monospace">1:work*   2:logs</text>
+<text x="786" y="822" fill="#e1dbea" font-size="16" font-family="monospace">14:32</text>
+<text x="24" y="870" fill="#f6f1e7" font-size="19" font-family="monospace">05  Rice Paper  /  Warm ivory / deep teal</text>
+<rect x="24" y="884" width="832" height="136" fill="#f4f0e5"/>
+<rect x="498" y="884" width="3" height="109" fill="#28685f"/>
+<rect x="501" y="938" width="355" height="2" fill="#98978b"/>
+<text x="40" y="916" fill="#303832" font-size="16" font-family="monospace">~/studio</text>
+<text x="40" y="946" fill="#28685f" font-size="20" font-family="monospace">❯</text>
+<rect x="66" y="932" width="9" height="18" fill="#28685f"/>
+<text x="516" y="916" fill="#303832" font-size="16" font-family="monospace">notes.md</text>
+<text x="516" y="972" fill="#303832" font-size="16" font-family="monospace">tests   12 passed</text>
+<rect x="24" y="993" width="832" height="27" fill="#dedfd3"/>
+<rect x="24" y="993" width="79" height="27" fill="#28685f"/>
+<text x="35" y="1012" fill="#f4f0e5" font-size="16" font-family="monospace">studio</text>
+<text x="117" y="1012" fill="#303832" font-size="16" font-family="monospace">1:work*   2:logs</text>
+<text x="786" y="1012" fill="#303832" font-size="16" font-family="monospace">14:32</text>
+</svg>

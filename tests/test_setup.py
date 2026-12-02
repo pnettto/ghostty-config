@@ -44,7 +44,8 @@ class DeploymentTests(unittest.TestCase):
         for _ in range(2):
             managed = setup.deploy("apply", self.config, tmux_config=tmux)
             policy = managed / "session-policy.conf"
-            self.assertEqual(policy.read_bytes(), (setup.ROOT / "tmux/session-policy.conf").read_bytes())
+            self.assertTrue(policy.read_bytes().endswith((setup.ROOT / "tmux/session-policy.conf").read_bytes()))
+            self.assertTrue((managed / "theme.sh").is_file())
             self.assertEqual(tmux.read_bytes(), f"source-file '{policy}'\n".encode() + original)
         for _ in range(2):
             setup.deploy("unapply", self.config, tmux_config=tmux)

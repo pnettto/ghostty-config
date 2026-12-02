@@ -148,6 +148,18 @@ Cmd+Option+Shift+N toggles it for the current tmux session. Existing tabs are no
 If tmux was already running before apply, reload its config in that server
 (e.g. `tmux source-file ~/.tmux.conf`) before using the shortcuts.
 
+### tmux theme picker
+
+Press **prefix → Shift+T**, then **1–6**: Studio (default, slate and gold),
+Graphite, Matcha, Ember, After Hours, or Rice Paper. The choice updates pane
+borders and status-bar colors across the current server, without changing
+Ghostty’s background or making a hidden status bar visible. The picker saves
+your choice in `${XDG_STATE_HOME:-~/.local/state}/ghostty-config/tmux-theme`.
+In the same picker, press **h** for a heavy divider or **d** for a
+double line (default). This choice is independent of the colors and saved alongside the
+theme in `tmux-border`. New servers and config reloads restore both choices;
+`unapply` leaves these preferences alone.
+
 ## What `apply` installs
 
 ```text
@@ -155,6 +167,7 @@ If tmux was already running before apply, reload its config in that server
 ├── config or config.ghostty       Your existing file, with one optional include
 └── repo-managed/
     ├── config.ghostty             Generated entry point; selects the theme
+    ├── theme.sh                   tmux theme picker helper
     ├── session-policy.conf        Sourced by the tmux config
     ├── common.ghostty             Shared settings, copied from the repo
     ├── macos.ghostty              Copied only on macOS
