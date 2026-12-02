@@ -110,7 +110,9 @@ def deploy(action, config, platform=None, tmux_config=None):
         install_managed_files(managed, platform or sys.platform)
         if tmux_config is not None:
             shutil.copyfile(ROOT / "tmux/theme.sh", managed / "theme.sh")
-            policy.write_text(f"set-environment -g GHOSTTY_TMUX_THEME_HELPER '{managed / 'theme.sh'}'\n"
+            shutil.copyfile(ROOT / 'tmux/move-column.py', managed / 'move-column.py')
+            policy.write_text(f"set-environment -g GHOSTTY_TMUX_MOVE '{managed / 'move-column.py'}'\n"
+                              f"set-environment -g GHOSTTY_TMUX_THEME_HELPER '{managed / 'theme.sh'}'\n"
                               + (ROOT / "tmux/session-policy.conf").read_text())
             tmux_config.parent.mkdir(parents=True, exist_ok=True)
             update_include(tmux_config, tmux_original, tmux_include, apply=True)

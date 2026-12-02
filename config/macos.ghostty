@@ -28,6 +28,12 @@ keybind = super+alt+right=text:\x1b[9014~
 keybind = super+alt+up=text:\x1b[9004~
 keybind = super+alt+down=text:\x1b[9005~
 
+# Reshape the active tmux pane without leaving its window.
+keybind = ctrl+alt+super+up=text:\x1b[9015~
+keybind = ctrl+alt+super+down=text:\x1b[9016~
+keybind = ctrl+alt+super+left=text:\x1b[9017~
+keybind = ctrl+alt+super+right=text:\x1b[9018~
+
 # Focus panes in any direction.
 keybind = super+shift+left=text:\x1b[9006~
 keybind = super+shift+right=text:\x1b[9007~

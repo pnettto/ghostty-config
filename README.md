@@ -144,7 +144,17 @@ tmux separately; if missing, Ghostty opens your login shell instead. Cmd+D and
 Cmd+Shift+D split right and down inside tmux. Cmd+Option+Shift+Left/Right switches to
 the previous/next tmux window (tab). Cmd+Shift+Arrow focuses a pane in any
 direction. Cmd+Option+Arrow swaps the active pane with its neighbor in that
-direction; at the edge it does nothing. Cmd+Option+Shift+Up/Down still swaps panes vertically. The status bar is hidden by default.
+direction; at the edge it does nothing. Cmd+Option+Shift+Up/Down still swaps panes vertically.
+
+For a three-pane layout, Ctrl+Option+Cmd+Up promotes the active pane to a
+full-height column. Down puts a full-height pane below its immediate left
+neighbor (right neighbor at the left edge). If that neighbor is already a
+stack, Down tucks the pane beside its bottom pane instead. Other stacks don't affect the move.
+Left/Right swaps adjacent columns in the focused pane’s nearest horizontal
+split and evens their widths. A column containing stacked panes moves as a
+unit, so a stack elsewhere never makes the focused column jump to the edge.
+Down and Left/Right use Python 3 and tmux JSON layouts (tested on tmux 3.8).
+At the edge it does nothing. Focus follows the active pane. The status bar is hidden by default.
 Cmd+Option+Shift+N toggles it for the current tmux session. Existing tabs are not converted.
 If tmux was already running before apply, reload its config in that server
 (e.g. `tmux source-file ~/.tmux.conf`) before using the shortcuts.
