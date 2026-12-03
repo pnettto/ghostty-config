@@ -1,7 +1,8 @@
 # Shared settings for macOS and Linux.
 
-# Text size and window padding.
-font-size = 14
+# Font, text size, and window padding.
+font-family = Calling Code
+font-size = 16
 adjust-cell-height = 8%
 window-padding-x = 12
 window-padding-y = 10
