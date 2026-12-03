@@ -5,3 +5,40 @@ window-save-state = always
 
 # Swedish keyboard: preserve Option for @, |, braces, etc.
 macos-option-as-alt = false
+
+# Send Cmd+arrows to the shell for substring history search.
+# zsh-config owns the widgets that interpret these sequences.
+keybind = super+up=text:\x1b[1;9A
+keybind = super+down=text:\x1b[1;9B
+
+# Start a fresh tmux session per terminal; use a login shell if tmux is absent.
+command = /bin/sh -c 'for t in "$(command -v tmux)" /opt/homebrew/bin/tmux /usr/local/bin/tmux; do if [ -x "$t" ]; then exec "$t" new-session; fi; done; exec "${SHELL:-/bin/zsh}" -l'
+
+# Split panes, switch tmux tabs (left/right), or swap panes (up/down).
+keybind = super+d=text:\x1b[9000~
+keybind = super+shift+d=text:\x1b[9001~
+keybind = super+alt+shift+left=text:\x1b[9002~
+keybind = super+alt+shift+right=text:\x1b[9003~
+keybind = super+alt+shift+up=text:\x1b[9004~
+keybind = super+alt+shift+down=text:\x1b[9005~
+
+# Move the active pane by swapping with its neighbor (no wrapping).
+keybind = super+alt+left=text:\x1b[9013~
+keybind = super+alt+right=text:\x1b[9014~
+keybind = super+alt+up=text:\x1b[9004~
+keybind = super+alt+down=text:\x1b[9005~
+
+# Reshape the active tmux pane without leaving its window.
+keybind = ctrl+alt+super+up=text:\x1b[9015~
+keybind = ctrl+alt+super+down=text:\x1b[9016~
+keybind = ctrl+alt+super+left=text:\x1b[9017~
+keybind = ctrl+alt+super+right=text:\x1b[9018~
+
+# Focus panes in any direction.
+keybind = super+shift+left=text:\x1b[9006~
+keybind = super+shift+right=text:\x1b[9007~
+keybind = super+shift+up=text:\x1b[9008~
+keybind = super+shift+down=text:\x1b[9009~
+
+# Toggle the current tmux session's status bar.
+keybind = super+alt+shift+n=text:\x1b[9010~
